@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Exam Portal — Full (50 MCQs)</title>
+<style>
+    :root { --bg:#f7f7fb; --card:#fff; --text:#111; --muted:#666; --accent:#111; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial,sans-serif}
+    .container{max-width:1000px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;background:var(--card);border-bottom:1px solid #e5e7eb;z-index:5}
+    header .inner{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;max-width:1000px;margin:0 auto}
+    h1{font-size:18px;margin:0}
+    .card{background:var(--card);border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.03)}
+    .p-16{padding:16px}.p-24{padding:24px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}
+    input,button,textarea,select{font:inherit}
+    input[type=text],input[type=password]{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;outline:none}
+    .btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1px solid #111;background:#111;color:#fff;cursor:pointer}
+    .btn.secondary{background:#fff;color:#111;border-color:#d1d5db}
+    .btn.block{width:100%}
+    .muted{color:var(--muted);font-size:14px}
+    .grid{display:grid;gap:16px}
+    .row{display:flex;gap:12px;align-items:center}
+    .opt{display:block;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;white-space:pre-wrap}
+    .opt.selected{border-color:#111}
+    .progress{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#555}
+    .timer{font-variant-numeric:tabular-nums}
+    table{border-collapse:collapse;width:100%} th,td{padding:10px 12px;border-top:1px solid #eee;text-align:left;font-size:14px}
+    thead th{background:#f8fafc;border-top:none}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid #e5e7eb}
+    .badge.danger{color:#b91c1c;border-color:#fecaca;background:#fff5f5}
+    .center{text-align:center}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+    .key .opt.correct{font-weight:700}
+    #passage{white-space:pre-wrap}
+  </style>
+</head>
+<body>
+<header>
+<div class="inner">
+<h1>Exam Portal</h1>
+<div class="muted">Student: Register No / SIN | Admin: admin / admin@143</div>
+</div>
+</header>
+<main class="container" id="app"></main>
+<script>
+  const ADMIN = { username: "admin", password: "admin@143" };
+  const USERS = {
+   "2303732712121005":{ password:"e23bm040", role:"student", name:"HARIPRASATH S" },
+   "2303732712121006":{ password:"e23bm039", role:"student", name:"JANARTHANAN V" },
+   "2303732712122003":{ password:"e23bm012", role:"student", name:"DEEPIKA D" },
+   "2303732712122006":{ password:"e23bm059", role:"student", name:"GAYATHRI M" },
+   "2303732712122014":{ password:"e23bm033", role:"student", name:"KANISHMA B" },
+   "2303732712122027":{ password:"e23bm014", role:"student", name:"RITHIKA M" },
+   "2303732712122028":{ password:"e23bm075", role:"student", name:"SANDHIYA S" },
+   "2303732712122029":{ password:"e23bm008", role:"student", name:"SASI R" },
+   "2303732712122030":{ password:"e23bm041", role:"student", name:"SATHYA J" },
+   "2303732712122031":{ password:"e23bm029", role:"student", name:"SATHYA L" },
+   "2303732712122037":{ password:"e23bm057", role:"student", name:"THARANIKA S" },
+   "2303732712122038":{ password:"e23bm024", role:"student", name:"THILAGAVATHI R" },
+   "2303732712122039":{ password:"e23bm031", role:"student", name:"THILOMATHI S" },
+   "2303732712122040":{ password:"e23bm068", role:"student", name:"VAISALI D" },
+   "732724121011":{ password:"e24bm021", role:"student", name:"DURGADEVI M" },
+   "732724121057":{ password:"e24bm028", role:"student", name:"THIRUMOORTHI S" },
+   "test1" : { password:"test1@123", role:"student", name:"xxx" },
+   "test2" : { password:"test1@123", role:"student", name:"yyy" },
+   "test3" : { password:"test1@123", role:"student", name:"zzz" }
+  };
+  
+  const QUESTIONS = [
+  {id:1, text:"A 65-year-old male with a history of arteriosclerosis presents with a blood pressure reading of 160/70 mm Hg. What is the most likely reason for his elevated systolic pressure and widened pulse pressure?", options:["Increased peripheral resistance","Decreased venous return","Reduced elasticity of blood vessels","High cardiac output"], correct:2},
+  {id:2, text:"A patient with a head injury has a lesion affecting the nucleus of the tractus solitarius. How would this most directly affect the baroreceptor reflex response to a sudden increase in blood pressure?", options:["The vasoconstrictor area would be over-stimulated, causing a further rise in pressure.","The vagal tone would decrease, leading to an increase in heart rate.","The baroreceptors would fail to send impulses to the brain.","The integration of signals would be impaired, preventing a compensatory decrease in blood pressure."], correct:3},
+  {id:3, text:"The Cushing reflex, characterized by hypertension, bradycardia, and irregular respiration, is usually caused by:", options:["Peripheral vasodilation.","Increased intracranial pressure.","Decreased blood volume.","Stimulation of the chemoreceptors."], correct:1},
+  {id:4, text:"A patient has a systolic blood pressure of 80 mm Hg, which is insufficient to maintain perfusion of vital organs. Which mechanism is most important for the immediate restoration of arterial pressure?", options:["Activation of the renin-angiotensin-aldosterone system.","Increased secretion of atrial natriuretic peptide.","Baroreceptor-mediated increase in sympathetic activity.","Increased release of vasopressin (ADH)."], correct:2},
+  {id:5, text:"Which statement best explains why diastolic blood pressure is relatively maintained in arteriosclerosis, whereas systolic pressure increases?", options:["Arterioles are less compliant than large arteries.","Diastolic pressure depends more on peripheral resistance.","Baroreceptors adapt to systolic but not diastolic pressure.","Arteriosclerosis selectively affects veins more than arteries."], correct:1},
+  {id:6, text:"Stimulation of the carotid sinus baroreceptors produces which of the following effects?", options:["Increased sympathetic discharge and increased blood pressure.","Decreased sympathetic discharge and decreased blood pressure.","Increased vagal discharge and increased heart rate.","Decreased vagal discharge and increased heart rate."], correct:1},
+  {id:7, text:"Which of the following conditions would most likely reduce the sensitivity of the arterial baroreceptors?", options:["Increased pulse pressure.","Arterial stiffening due to aging.","Acute hemorrhage.","Hypertension."], correct:1},
+  {id:8, text:"The Bainbridge reflex is initiated by stretch receptors located in the:", options:["Carotid sinus.","Aortic arch.","Right atrium.","Left ventricle."], correct:2},
+  {id:9, text:"Which of the following best describes the function of the arterial baroreceptors?", options:["They act as long-term regulators of blood pressure by controlling blood volume.","They act as short-term regulators of blood pressure by altering heart rate and vascular resistance.","They act as chemoreceptors detecting oxygen and carbon dioxide levels.","They regulate only venous pressure, not arterial pressure."], correct:1},
+  {id:10, text:"Which of the following would most likely occur in a patient with chronic hypertension?", options:["The baroreceptor set point is reset to a higher level.","The sensitivity of baroreceptors increases.","Baroreceptor firing rate is maximal at low pressures.","The vagal output remains unaltered."], correct:0},
+  {id:11, text:"Which of the following changes occurs during activation of the arterial chemoreceptors (in response to hypoxia)?", options:["Increased heart rate and decreased ventilation.","Increased sympathetic outflow and increased blood pressure.","Decreased respiratory rate.","Decreased systemic vascular resistance."], correct:1},
+  {id:12, text:"Which of the following areas of the brain is primarily responsible for integrating baroreceptor signals to regulate blood pressure?", options:["Cerebral cortex.","Medullary cardiovascular center.","Hypothalamus.","Cerebellum."], correct:1},
+  {id:13, text:"Which of the following statements about the renin-angiotensin-aldosterone system (RAAS) is correct?", options:["Renin converts angiotensinogen into angiotensin II.","Angiotensin II directly increases sodium reabsorption in the kidneys.","Aldosterone increases sodium reabsorption in the distal nephron.","Angiotensin II decreases blood pressure by vasodilation."], correct:2},
+  {id:14, text:"Which hormone is secreted by the atria in response to increased blood volume and acts to decrease blood pressure?", options:["Atrial natriuretic peptide (ANP).","Vasopressin (ADH).","Aldosterone.","Renin."], correct:0},
+  {id:15, text:"A patient with heart failure has high levels of circulating atrial natriuretic peptide (ANP). What is the primary action of this hormone?", options:["Increase sodium retention and increase blood pressure.","Increase sodium excretion and decrease blood pressure.","Increase water reabsorption and increase blood pressure.","Stimulate renin release and increase blood pressure."], correct:1},
+  {id:16, text:"Which structure is primarily responsible for the long-term regulation of arterial blood pressure?", options:["Heart.","Lungs.","Kidneys.","Carotid sinus."], correct:2},
+  {id:17, text:"An increase in blood volume will trigger which of the following?", options:["Decrease in atrial stretch and decrease in ANP secretion.","Increase in atrial stretch and increase in ANP secretion.","Decrease in atrial stretch and increase in renin secretion.","Decrease in atrial stretch and increase in aldosterone secretion."], correct:1},
+  {id:18, text:"Which of the following mechanisms explains the effect of hemorrhage on blood pressure?", options:["Decrease in venous return leading to decreased cardiac output.","Increase in systemic vascular resistance.","Activation of baroreceptors causing bradycardia.","Increase in renal perfusion pressure."], correct:0},
+  {id:19, text:"Stimulation of the vasoconstrictor area of the vasomotor center results in:", options:["Decrease in sympathetic tone.","Increase in vagal activity.","Vasoconstriction and increase in blood pressure.","Vasodilation and decrease in blood pressure."], correct:2},
+  {id:20, text:"A sudden fall in blood pressure causes which immediate reflex response?", options:["Increased parasympathetic output to the heart.","Increased sympathetic output to the heart and vessels.","Decreased heart rate and decreased contractility.","Increased secretion of ANP."], correct:1},
+  {id:21, text:"Which of the following describes a 'set point reset' in baroreceptors?", options:["Baroreceptors completely stop functioning in chronic hypertension.","Baroreceptors adapt to sustained changes in pressure and regulate around a new higher level.","Baroreceptors only respond to decreases in pressure, not increases.","Baroreceptors permanently increase their sensitivity."], correct:1},
+  {id:22, text:"Which hormone primarily promotes water reabsorption in the collecting ducts of the kidney to help maintain blood pressure?", options:["Aldosterone.","Vasopressin (ADH).","Atrial natriuretic peptide (ANP).","Cortisol."], correct:1},
+  {id:23, text:"Which of the following is the main stimulus for renin release from the juxtaglomerular cells?", options:["Increased renal perfusion pressure.","Increased sodium delivery to the macula densa.","Decreased renal perfusion pressure.","Increased sympathetic stimulation of alpha receptors."], correct:2},
+  {id:24, text:"The most rapid response to acute blood loss is mediated by:", options:["Chemoreceptor activation.","Baroreceptor reflex.","Renin-angiotensin-aldosterone system.","Atrial natriuretic peptide."], correct:1},
+  {id:25, text:"Which of the following best explains why intravenous infusion of angiotensin II increases arterial blood pressure?", options:["It directly decreases heart rate.","It increases vasopressin secretion, leading to vasodilation.","It causes arteriolar vasoconstriction and stimulates aldosterone secretion.","It suppresses sympathetic outflow."], correct:2},
+  {id:26, text:"Which of the following best describes the role of aldosterone in blood pressure regulation?", options:["It increases potassium excretion and sodium reabsorption in the kidneys.","It decreases sodium reabsorption and increases potassium retention.","It causes vasodilation of systemic arterioles.","It is secreted by the adrenal medulla."], correct:0},
+  {id:27, text:"Which of the following statements about vasopressin (ADH) is true?", options:["It is secreted from the anterior pituitary in response to increased blood volume.","It decreases water reabsorption in the collecting ducts.","It causes vasoconstriction and increases water reabsorption.","It is primarily stimulated by atrial stretch receptors."], correct:2},
+  {id:28, text:"Which organ is primarily responsible for the long-term regulation of mean arterial pressure by controlling extracellular fluid volume?", options:["Liver.","Heart.","Kidneys.","Lungs."], correct:2},
+  {id:29, text:"Which of the following explains the fall in blood pressure that occurs during prolonged standing (orthostatic hypotension)?", options:["Increased venous return due to pooling of blood in the legs.","Decreased venous return due to pooling of blood in the legs.","Increased cardiac output due to venous pooling.","Baroreceptor overactivity during standing."], correct:1},
+  {id:30, text:"Which reflex is responsible for the increase in heart rate that occurs when venous return increases?", options:["Baroreceptor reflex.","Bainbridge reflex.","Chemoreceptor reflex.","Cushing reflex."], correct:1},
+  {id:31, text:"Which of the following is the primary long-term mechanism for blood pressure regulation?", options:["Baroreceptor reflex.","Chemoreceptor reflex.","Renal-body fluid mechanism.","Cushing reflex."], correct:2},
+  {id:32, text:"Which of the following is the main determinant of long-term mean arterial pressure?", options:["Heart rate.","Peripheral resistance.","Blood volume.","Pulse pressure."], correct:2},
+  {id:33, text:"Which of the following situations is most likely to stimulate the arterial chemoreceptors?", options:["Decreased PaO2.","Increased PaO2.","Increased pH.","Increased arterial blood pressure."], correct:0},
+  {id:34, text:"Which area of the brain is most important in the central regulation of blood pressure?", options:["Medulla oblongata.","Pons.","Hypothalamus.","Cerebral cortex."], correct:0},
+  {id:35, text:"Which of the following is the primary function of baroreceptors?", options:["Short-term regulation of blood pressure.","Long-term regulation of blood pressure.","Detection of oxygen levels.","Detection of carbon dioxide levels."], correct:0},
+  {id:36, text:"Which statement correctly describes the effect of sympathetic stimulation on the heart?", options:["Decreased heart rate and decreased contractility.","Increased heart rate and increased contractility.","Decreased heart rate and increased contractility.","Increased heart rate and decreased contractility."], correct:1},
+  {id:37, text:"Which of the following describes the role of the carotid sinus?", options:["It is a low-pressure receptor that detects changes in venous return.","It is a high-pressure receptor that detects changes in arterial pressure.","It detects changes in blood osmolarity.","It detects changes in atrial stretch."], correct:1},
+  {id:38, text:"Which of the following hormones is secreted in response to low blood pressure and acts to conserve water?", options:["ANP.","Aldosterone.","Vasopressin (ADH).","Cortisol."], correct:2},
+  {id:39, text:"Which of the following changes is most likely to occur during acute blood loss?", options:["Increased firing of baroreceptors.","Increased sympathetic outflow and vasoconstriction.","Decreased heart rate.","Increased parasympathetic activity."], correct:1},
+  {id:40, text:"Which of the following occurs in response to stimulation of the chemoreceptors?", options:["Increased ventilation, increased sympathetic activity, and increased blood pressure.","Decreased ventilation, decreased heart rate, and decreased blood pressure.","Increased parasympathetic activity and vasodilation.","Decreased ventilation and increased venous return."], correct:0},
+  {id:41, text:"Which of the following occurs when mean arterial pressure decreases?", options:["Decreased heart rate and vasodilation.","Increased baroreceptor firing and increased vagal output.","Decreased baroreceptor firing and increased sympathetic output.","Increased baroreceptor firing and decreased sympathetic output."], correct:2},
+  {id:42, text:"Which of the following statements about the baroreceptor reflex is true?", options:["It is a long-term regulator of blood pressure.","It acts within seconds to buffer acute changes in blood pressure.","It increases blood pressure by increasing sodium excretion.","It decreases blood pressure by increasing blood volume."], correct:1},
+  {id:43, text:"Which hormone acts on the kidneys to increase sodium reabsorption and thus increase blood pressure?", options:["Aldosterone.","Vasopressin.","ANP.","Adrenaline."], correct:0},
+  {id:44, text:"Which of the following changes occurs in the cardiovascular system during exercise?", options:["Increased parasympathetic output to the heart.","Decreased sympathetic output to blood vessels.","Increased sympathetic output leading to increased cardiac output and redistribution of blood flow.","Decreased heart rate and stroke volume."], correct:2},
+  {id:45, text:"Which of the following explains why fainting (syncope) can occur when suddenly standing up?", options:["Immediate increase in venous return.","Delayed baroreceptor response leading to transient cerebral hypoperfusion.","Excessive vasoconstriction of cerebral vessels.","Sudden decrease in heart rate due to vagal stimulation."], correct:1},
+  {id:46, text:"Which of the following correctly describes the function of low-pressure (volume) receptors located in the atria and pulmonary vessels?", options:["They regulate long-term blood pressure by controlling renal excretion of sodium and water.","They detect oxygen levels in the blood.","They cause vasoconstriction to maintain systemic pressure.","They control short-term blood pressure changes via the baroreceptor reflex."], correct:0},
+  {id:47, text:"Which of the following occurs when the arterial baroreceptors are denervated?", options:["Blood pressure regulation becomes highly unstable, with wide fluctuations.","Blood pressure remains constant due to renal control.","Chemoreceptor reflex fully compensates for loss of baroreceptors.","Heart rate decreases permanently."], correct:0},
+  {id:48, text:"Which of the following is the main cardiovascular effect of angiotensin II?", options:["Vasodilation and decreased blood pressure.","Vasoconstriction and increased blood pressure.","Decreased aldosterone secretion.","Increased vagal activity."], correct:1},
+  {id:49, text:"Which of the following best explains why blood pressure falls in severe hemorrhage?", options:["Increased venous return and cardiac output.","Decreased cardiac output due to reduced venous return.","Increased stroke volume.","Baroreceptor overactivity."], correct:1},
+  {id:50, text:"What is the function of the \"pressor area\" of the vasomotor center?", options:["To cause vasodilation.","To suppress the vasoconstrictor area.","To receive sensory impulses from baroreceptors.","To send impulses that cause vasoconstriction and a rise in blood pressure."], correct:3}
+
+  ];
+
+// Build SETS from QUESTIONS automatically
+const SETS = [{
+  id: "Set 1",
+  passage: "",
+  questions: QUESTIONS.map(q => ({
+    id: q.id,
+    q: q.text,
+    options: Object.fromEntries(q.options.map((opt, i) => [String.fromCharCode(65+i), opt])),
+    ans: String.fromCharCode(65+q.correct)
+  }))
+}];
+window.SETS = SETS;
+
+
+  const store = {
+    get(key, def){ try{ const v = JSON.parse(localStorage.getItem(key)); return v ?? def; }catch{return def} },
+    set(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+  };
+  const RESULTS_KEY = "exam.results.v10";
+  const RELEASE_KEY = "exam.release.v10";
+  const KEY_VISIBLE = "exam.answerkey.v1";
+
+  function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
+  function fmtTime(ms){ const m=Math.floor(ms/60000).toString().padStart(2,'0'); const s=Math.floor((ms%60000)/1000).toString().padStart(2,'0'); return `${m}:${s}`}
+  function downloadCSV(rows, filename){
+    const csv = rows.map(r=>r.map(x=>String(x).replaceAll('"','""')).map(x=>`"${x}"`).join(",")).join("\n");
+    const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=filename; a.click(); URL.revokeObjectURL(url);
+  }
+
+  const app = document.getElementById('app'); let auth = null;
+  function render(){ app.innerHTML = ""; if(!auth) return renderLogin(); if(auth.role==="admin") return renderAdmin(); if(auth.role==="student") return renderInstructions(); }
+
+  function renderLogin(){
+    const node = el(`
+      <form class="card p-24" style="max-width:520px;margin:40px auto">
+        <h2 style="margin:0 0 12px 0">Login</h2>
+        <div class="mb-8 muted">Students: username = Register No, password = SIN Number</div>
+        <div class="grid">
+          <input id="u" type="text" placeholder="Register Number" autofocus />
+          <input id="p" type="password" placeholder="SIN Number" />
+          <div id="err" class="muted" style="color:#b91c1c;display:none"></div>
+          <button class="btn block">Login</button>
+        </div>
+      </form>
+    `);
+    node.addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const u = node.querySelector("#u").value.trim();
+      const p = node.querySelector("#p").value.trim();
+      if(u === ADMIN.username && p === ADMIN.password){
+        auth = { role:"admin", name:"Admin" }; return render();
+      }
+      const user = USERS[u];
+      if(!user){
+        err.textContent="Invalid register number";
+        err.style.display="block";
+        return;
+      }
+      if(user.password !== p){
+        err.textContent="Invalid SIN";
+        err.style.display="block";
+        return;
+      }
+      auth = { role:user.role, reg:u, name:user.name };
+      render();
+    });
+    app.appendChild(node);
+  }
+
+  function renderAdmin(){
+    const results = store.get(RESULTS_KEY, []);
+    const released = store.get(RELEASE_KEY, false);
+    const keyVisible = store.get(KEY_VISIBLE, false);
+
+    const node = el(`
+      <div class="grid">
+        <div class="row">
+          <h2 style="margin:0">Admin Dashboard</h2>
+          <span style="margin-left:auto"></span>
+          <button id="toggleKey" class="btn ${keyVisible?'':'secondary'}">${keyVisible?'Hide Answer Key':'Show Answer Key'}</button>
+          <button id="toggle" class="btn">${released?"Hide Results":"Release Results"}</button>
+          <button id="csv" class="btn secondary">Export CSV</button>
+          <button id="logout" class="btn secondary">Logout</button>
+        </div>
+        <div class="card p-16 ${keyVisible?'key':''}">
+          <table>
+            <thead><tr><th>Reg</th><th>Name</th><th>Score</th><th>Percent</th><th>Submitted</th><th>Suspicious</th><th>Warn Count</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    `);
+    node.querySelector("#toggle").onclick = ()=>{ store.set(RELEASE_KEY, !released); render(); };
+    node.querySelector("#toggleKey").onclick = ()=>{ store.set(KEY_VISIBLE, !keyVisible); render(); };
+    node.querySelector("#csv").onclick = ()=>{
+      const rows = [["RegisterNo","Name","Score","Total","Percent","SubmittedAt","Suspicious","Warnings"]]
+        .concat(results.map(r=>[r.reg,r.name,r.score,r.total,r.percent,r.submittedAt,r.suspicious?"Yes":"No",r.warns||0]));
+      downloadCSV(rows, "results.csv");
+    };
+    node.querySelector("#logout").onclick = ()=>{ auth=null; render(); };
+
+    const tbody = node.querySelector("#rows");
+    results.forEach(r=>{
+      const tr = el(`<tr>
+        <td class="mono">${r.reg}</td>
+        <td>${r.name}</td>
+        <td>${r.score}/${r.total}</td>
+        <td>${r.percent}%</td>
+        <td>${new Date(r.submittedAt).toLocaleString()}</td>
+        <td>${r.suspicious?'<span class="badge danger">Yes</span>':'No'}</td>
+        <td>${r.warns||0}</td>
+      </tr>`);
+      tbody.appendChild(tr);
+    });
+
+    app.appendChild(node);
+  }
+
+  
+  function renderInstructions(){
+    const node = el(`
+      <div class="card p-24" style="max-width:720px;margin:40px auto">
+        <h2 style="margin:0 0 16px 0">Exam Instructions</h2>
+        <ul class="muted" style="line-height:1.6">
+          <li>You will have 50 minutes to complete the test.</li>
+          <li>There are 50 multiple-choice questions across different passages.</li>
+          <li>Do not refresh or close the window during the test.</li>
+          <li>Do not switch tabs or lose focus more than 3 times – the test will auto-submit.</li>
+          <li>Once you click "Start Exam", the timer will begin.</li>
+        </ul>
+        <div class="mt-24 center">
+          <button id="startExam" class="btn">Start Exam</button>
+        </div>
+      </div>
+    `);
+    node.querySelector("#startExam").onclick = ()=>{ renderStudent(); };
+    app.appendChild(node);
+  }
+
+  function renderStudent(){
+    const durationMs = 50*60*1000; // shorter timer for demo (10 mins)
+    const startedAt = Date.now();
+    let warns = 0; let finished = false;
+    let setIndex = 0; let qIndex = 0;
+    const answers = {};
+
+    function warn(){ if(finished) return; warns++; alert("Warning: Focus lost!"); if(warns>=3) submit(true); }
+    window.onblur = warn;
+
+    const block = e => e.preventDefault();
+    document.addEventListener("contextmenu", block);
+    document.addEventListener("copy", block);
+    document.addEventListener("paste", block);
+    document.addEventListener("keydown", e=>{ if(e.ctrlKey) e.preventDefault(); });
+
+    const node = el(`<div class="grid">
+      <div class="progress">
+        <div id="progText"></div>
+        <div class="timer" id="timer">50:00</div>
+      </div>
+      <div class="card p-16">
+        <h3 id="setTitle"></h3>
+        <div class="muted" id="passage"></div>
+      </div>
+      <div class="card p-16">
+        <div id="question" class="mb-16" style="font-weight:600"></div>
+        <div id="options"></div>
+        <div class="row mt-16">
+          <button id="prev" class="btn secondary">Prev</button>
+          <span style="flex:1"></span>
+          <button id="next" class="btn">Next</button>
+        </div>
+      </div>
+    </div>`);
+
+    function renderQA(){
+      node.querySelector("#progText").textContent = `Set ${setIndex+1}/${SETS.length} | Q${qIndex+1}/${SETS[setIndex].questions.length}`;
+      node.querySelector("#setTitle").textContent = `${SETS[setIndex].id} — Passage`;
+      node.querySelector("#passage").textContent = SETS[setIndex].passage;
+      const q = SETS[setIndex].questions[qIndex];
+      node.querySelector("#question").textContent = `Q${q.id}. ${q.q}`;
+      const optWrap = node.querySelector("#options");
+      optWrap.innerHTML = "";
+      Object.entries(q.options||{}).forEach(([key, text])=>{
+        const opt = el(`<label class="opt"><input type="radio" name="q${q.id}"> ${key}. ${text}</label>`);
+        if(answers[q.id] === key){ opt.classList.add("selected"); opt.querySelector("input").checked = true; }
+        opt.onclick = ()=>{ answers[q.id] = key; renderQA(); };
+        optWrap.appendChild(opt);
+      });
+      node.querySelector("#prev").disabled = qIndex===0;
+      node.querySelector("#next").textContent = (qIndex===SETS[setIndex].questions.length-1 && setIndex===SETS.length-1) ? "Submit" : (qIndex===SETS[setIndex].questions.length-1 ? "End Set" : "Next");
+    }
+
+    node.querySelector("#prev").onclick = ()=>{ if(qIndex>0){ qIndex--; renderQA(); } };
+    node.querySelector("#next").onclick = ()=>{
+      if(qIndex < SETS[setIndex].questions.length - 1){
+        qIndex++; renderQA();
+      } else if(setIndex < SETS.length - 1){
+        setIndex++; qIndex = 0; renderQA();
+      } else {
+        submit(false);
+      }
+    };
+
+    app.appendChild(node);
+    renderQA();
+
+    const timerEl = node.querySelector("#timer");
+    const timer = setInterval(()=>{
+      const elapsed = Date.now() - startedAt;
+      const left = durationMs - elapsed;
+      if(left <= 0){ clearInterval(timer); submit(false); }
+      else timerEl.textContent = fmtTime(left);
+    }, 1000);
+
+    function submit(suspicious){
+      if(finished) return;
+      finished = true;
+      clearInterval(timer);
+      const total = SETS.reduce((a,s)=>a+s.questions.length,0);
+      let score = 0;
+      SETS.forEach(set=>{
+        set.questions.forEach(q=>{ if(answers[q.id] === q.ans) score++; });
+      });
+      const percent = Math.round(score*100/total);
+      const results = store.get(RESULTS_KEY, []);
+      results.push({ reg: auth.reg, name: auth.name, score, total, percent,
+                     submittedAt: Date.now(), suspicious, warns });
+      store.set(RESULTS_KEY, results);
+      alert("Exam submitted! Your score will be visible once released by admin.");
+      auth = null; render();
+    }
+  }
+  // start app
+  render();
+  </script>
+</body>
+</html>
+
